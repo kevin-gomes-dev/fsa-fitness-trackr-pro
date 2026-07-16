@@ -10,7 +10,7 @@ import ActivityDetails from "./activities/ActivityDetails.jsx";
  * Fitness Trackr is a platform where fitness enthusiasts can share their workouts and
  * discover new routines. Anyone can browse the site and make an account, and users with an
  * account will be able to upload and manage their own activities.
- * Add 2 for activities page, one for / and the other for /activities
+ * Add 2 for activities page, one for / and the other for /activities to fix bug on live demo
  */
 export default function App() {
   return (

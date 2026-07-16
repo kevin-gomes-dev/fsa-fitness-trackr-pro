@@ -1,12 +1,13 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { getActivity, deleteActivity } from "../api/activities";
 import { useAuth } from "../auth/AuthContext";
 import { useEffect, useState } from "react";
 export default function ActivityDetails() {
   const { activityId } = useParams();
-  const { token } = useAuth();
+  const { token, syncActivities } = useAuth();
   const [error, setError] = useState(null);
   const [selectedActivity, setSelectedActivity] = useState(null);
+  const nav = useNavigate();
   async function tryGet(id) {
     setError(null);
     try {
@@ -19,10 +20,10 @@ export default function ActivityDetails() {
 
   const tryDelete = async () => {
     setError(null);
-
     try {
-      await deleteActivity(token, activity.id);
-      syncActivities();
+      await deleteActivity(token, activityId);
+      setSelectedActivity(null);
+      nav("/activities");
     } catch (e) {
       setError(e.message);
     }
